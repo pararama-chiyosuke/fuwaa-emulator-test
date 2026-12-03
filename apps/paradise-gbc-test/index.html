@@ -2,28 +2,40 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ふわぁ Paradise画質テスト Ver.0.01</title>
+<title>ふわぁ Paradise画質テスト Ver.0.04</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Noto Sans JP",sans-serif}*{box-sizing:border-box}body{margin:0;background:#10151c;color:#f1f4f8}header{padding:19px max(16px,calc((100% - 1100px)/2));background:#202c38;border-bottom:1px solid #425067}h1{font-size:clamp(19px,4vw,27px);margin:0 0 5px}.muted{color:#afbfce;font-size:13px}main{max-width:1100px;margin:auto;padding:20px 15px 50px}.panel{background:#1b2430;border:1px solid #344357;border-radius:12px;padding:15px;margin-bottom:15px}label{display:inline-block;margin:7px 14px 7px 0}input,select,button{font:inherit}input[type=file]{max-width:100%;padding:8px;background:#111921;border-radius:7px}select,button{background:#33485c;color:white;border:1px solid #57718a;padding:9px 12px;border-radius:7px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.choice{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.choice label{margin:0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:800px){.viewer{grid-template-columns:1fr}}.previewBox{text-align:center;background:#10151c;border:1px solid #475366;border-radius:12px;padding:18px 8px}.previewBox h2{font-size:17px;margin:0 0 9px}#screen{width:min(100%,512px);height:auto;aspect-ratio:1/1;image-rendering:pixelated;background:#111;display:block;margin:0 auto;box-shadow:0 0 0 1px #667}.displayArea{min-height:320px;background:#080b10;border-radius:7px;overflow:hidden}#game{width:100%;min-height:320px}#game canvas{max-width:100%}details{margin-top:15px}small{color:#b7c6d4}#status{margin-top:10px;color:#a9d9ff;min-height:1.5em}code{color:#9fd6ff}.notice{border-left:3px solid #ffd38c;padding:8px 12px;background:#302d25}
 </style>
 </head><body>
-<header><h1>🥚 ふわぁ Paradise 画質テスト <span class="muted">Ver.0.01</span></h1><div class="muted">GB/GBCの160×144画面を128×115へ縮小した場合の読みやすさを確認する独立テストページ</div></header>
+<header><h1>🥚 ふわぁ Paradise 画質テスト <span class="muted">Ver.0.04</span></h1><div class="muted">GB/GBCの表示を100％・80％・60％に切り替えて文字の欠け方を確認するテストページ</div></header>
 <main>
 <section class="panel"><div class="choice"><label>ROMファイル (.gb / .gbc) <input id="rom" type="file" accept=".gb,.gbc,application/octet-stream"></label><button id="start" disabled>ROMを起動する</button></div><p id="status" role="status">ROMを選択してください。ROMはこのページに同梱していません。</p></section>
-<section class="panel"><div class="choice"><label>縮小方式 <select id="filter"><option value="smooth">なめらか補間（比較用）</option><option value="nearest">最近傍（ドット重視）</option></select></label><label><input id="frame" type="checkbox" checked> 128×128液晶の上下余白を表示</label><button id="pausePreview">プレビュー停止</button></div><p class="muted">左はParadise相当の128×115画素へ一度縮小した結果、右はEmulatorJSの通常画面。実機の色味や縮小アルゴリズムまで完全再現するものではありません。</p></section>
+<section class="panel"><div class="choice"><label for="scale">表示倍率</label><select id="scale" aria-label="表示倍率"><option value="100">100％（標準）</option><option value="80" selected>80％（たまごっち）</option><option value="60">60％</option></select><button id="pausePreview">プレビュー停止</button></div><p class="muted">左は選択倍率で画素数を減らした画面、右は通常のEmulatorJS。ゲーム本体・音声・操作には変更を加えません。補間方式はドット重視に固定です。</p></section>
 <div class="viewer">
-<section class="previewBox"><h2>Paradise相当：128×115</h2><canvas id="screen" width="128" height="128" aria-label="128×128液晶プレビュー"></canvas><p><small id="frameInfo">実ゲーム領域 128×115・上下余白 13px</small></p><p class="muted">ゲーム操作は右側のEmulatorJS画面／操作パネルを使用してください。</p></section>
+<section class="previewBox"><h2 id="previewTitle">80％（たまごっち）：128×115</h2><canvas id="screen" width="128" height="115" aria-label="縮小画面プレビュー"></canvas><p><small id="frameInfo">160×144 → 128×115</small></p><p class="muted">ゲーム操作は右側のEmulatorJS画面／操作パネルを使用してください。</p></section>
 <section class="previewBox"><h2>元のEmulatorJS：160×144</h2><div class="displayArea"><div id="game"><p class="muted">ROMを読み込むとここにEmulatorJSが表示されます。</p></div></div></section>
 </div>
-<section class="panel"><strong>使い方</strong><p>① ROMを選ぶ → ②「ROMを起動する」→ ③ 通常画面で操作しながら左の縮小表示で文字・カードを確認。必要なら縮小方式を切り替えて比較できます。</p><p class="notice">このページは閲覧用の画質テストです。Paradise実機のエミュレーターそのものではありません。初回起動にはインターネット接続が必要です。セーブ・音声・コントローラーは読み込まれるEmulatorJS側の機能に依存します。</p><details><summary>技術情報／困ったとき</summary><p>画面の取得はブラウザ上のEmulatorJS canvasを使います。EJS側の描画方法によっては左画面が黒くなることがあります。その場合は右のゲームを動かしてみてください。改善しなければ画面取得処理の調整が必要です。フルスクリーン時はプレビューが表示されません。</p><p>実機128×128、ゲーム表示128×115。元の160×144を80%縮小すると128×115.2なので、縦方向を115画素へ丸めています。上下余白は合計13画素です。</p><p>EmulatorJS公式CDN <code>https://cdn.emulatorjs.org/stable/data/</code> を利用します。</p></details></section>
+<section class="panel"><strong>使い方</strong><p>① ROMを選ぶ → ②「ROMを起動する」→ ③ 表示倍率（100％・80％・60％）を切り替え、左側で文字・カードの欠け方を確認。</p><p class="notice">このページは閲覧用の画質テストです。Paradise実機のエミュレーターそのものではありません。初回起動にはインターネット接続が必要です。セーブ・音声・コントローラーは読み込まれるEmulatorJS側の機能に依存します。</p><details><summary>技術情報／困ったとき</summary><p>Ver.0.04ではWebGLの描画バッファを保持して左画面へコピーできるように調整しました。まだ左が黒い場合は、ブラウザまたはEmulatorJSの描画方式との相性が考えられます。フルスクリーン時は左プレビューが動かない場合があります。</p><p>160×144の画素を最近傍補間で縮小します。100％＝160×144、80％＝128×115、60％＝96×86（小数は四捨五入）。画面の外枠や実機特有の余白は模擬しません。実機の縮小方式と完全一致する保証はありません。</p><p>EmulatorJS公式CDN <code>https://cdn.emulatorjs.org/stable/data/</code> を利用します。</p></details></section>
 </main>
 <script>
 (() => {
-const $=id=>document.getElementById(id);let romURL=null,started=false,running=true,lastSource=null;
+// EmulatorJS uses WebGL for its display. The default drawing buffer can be cleared
+// before a second canvas copies it. Preserve it when the EJS WebGL context is created.
+// This changes capture availability only; the ROM and input mapping are unchanged.
+const originalGetContext = HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext = function(type, options) {
+  if (type === 'webgl' || type === 'experimental-webgl' || type === 'webgl2') {
+    return originalGetContext.call(this, type, {...(options || {}), preserveDrawingBuffer: true});
+  }
+  return originalGetContext.call(this, type, options);
+};
+const $=id=>document.getElementById(id);let romURL=null,started=false,running=true,lastSource=null,frames=0;
 const out=$('screen'),ctx=out.getContext('2d',{alpha:false});
+const sizes={100:[160,144],80:[128,115],60:[96,86]};
+function setScale(){const percent=$('scale').value;const [w,h]=sizes[percent];out.width=w;out.height=h;$('previewTitle').textContent=`${percent}％${percent==='80'?'（たまごっち）':percent==='100'?'（標準）':''}：${w}×${h}`;$('frameInfo').textContent=`160×144 → ${w}×${h}（最近傍）`;}
+$('scale').addEventListener('change',setScale);setScale();
 function blank(){ctx.fillStyle='#0a0a0a';ctx.fillRect(0,0,out.width,out.height)}blank();
 $('rom').addEventListener('change',()=>{const f=$('rom').files[0];$('start').disabled=!f||started;$('status').textContent=f?`${f.name} (${(f.size/1024).toFixed(1)} KiB) を選択しました。`: 'ROMを選択してください。';});
-$('frame').addEventListener('change',()=>{const border=$('frame').checked;out.height=border?128:115;$('frameInfo').textContent=border?'実ゲーム領域 128×115・上下余白 13px':'ゲーム領域128×115のみ';blank()});
 $('pausePreview').addEventListener('click',()=>{running=!running;$('pausePreview').textContent=running?'プレビュー停止':'プレビュー再開'});
 $('start').addEventListener('click',()=>{
 if(started||!$('rom').files[0])return;
@@ -33,15 +45,21 @@ $('game').innerHTML='';
 window.EJS_player='#game';window.EJS_gameUrl=romURL;window.EJS_gameName=f.name.replace(/\.(gbc|gb)$/i,'');window.EJS_core='gb';window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_startOnLoaded=true;
 const script=document.createElement('script');script.src='https://cdn.emulatorjs.org/stable/data/loader.js';script.onerror=()=>{$('status').textContent='EmulatorJSの読み込みに失敗しました。ネット接続と公開先の設定を確認してください。'};document.body.appendChild(script);
 });
-function getSource(){const direct=window.EJS_emulator?.canvas;if(direct instanceof HTMLCanvasElement&&direct.width>0)return direct;const all=[...$('game').querySelectorAll('canvas')].filter(c=>c.width>0&&c.height>0);return all.sort((a,b)=>b.width*b.height-a.width*a.height)[0]||null}
+function getSource(){
+ const direct=window.EJS_emulator?.canvas;
+ if(direct instanceof HTMLCanvasElement&&direct.width>0&&direct.height>0)return direct;
+ const all=[...$('game').querySelectorAll('canvas')].filter(c=>c.width>0&&c.height>0 && c.getBoundingClientRect().width>0);
+ // EmulatorJS can create auxiliary canvases; prioritize the visible game surface.
+ return all.sort((a,b)=>b.getBoundingClientRect().width*b.getBoundingClientRect().height-a.getBoundingClientRect().width*a.getBoundingClientRect().height)[0]||null;
+}
 function tick(){requestAnimationFrame(tick);if(!running||!started)return;const src=getSource();if(!src)return;
 try{
-const w=128,h=115,top=$('frame').checked?6:0;
+const w=out.width,h=out.height;
 ctx.fillStyle='#080b0d';ctx.fillRect(0,0,out.width,out.height);
-ctx.imageSmoothingEnabled=$('filter').value==='smooth';ctx.imageSmoothingQuality='high';
+ctx.imageSmoothingEnabled=false;
 // Source is expected to be the 160x144 GB frame; if EJS renders a larger canvas, scale its complete image.
-ctx.drawImage(src,0,0,src.width,src.height,0,top,w,h);
-if(lastSource!==src){lastSource=src;$('status').textContent='起動しました。左で縮小画質を確認できます。';}
+ctx.drawImage(src,0,0,src.width,src.height,0,0,w,h);
+if(lastSource!==src){lastSource=src;$('status').textContent='映像コピーを開始しました。左側の表示を確認してください。';}
 }catch(e){$('status').textContent='プレビュー取得に失敗しました。通常画面はそのまま使用できます。';running=false;$('pausePreview').textContent='プレビュー再開';}
 }tick();
 })();
