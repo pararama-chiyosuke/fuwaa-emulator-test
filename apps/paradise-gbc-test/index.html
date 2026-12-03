@@ -2,18 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ふわぁ Paradise画質テスト Ver.0.08</title>
+<title>ふわぁ Paradise画質テスト Ver.0.09</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,"Noto Sans JP",sans-serif}*{box-sizing:border-box}body{margin:0;background:#10151c;color:#f1f4f8}header{padding:18px max(16px,calc((100% - 1200px)/2));background:#202c38;border-bottom:1px solid #425067}h1{font-size:clamp(19px,4vw,27px);margin:0 0 5px}.muted{color:#afbfce;font-size:13px}main{max-width:1200px;margin:auto;padding:18px 14px 45px}.panel{background:#1b2430;border:1px solid #344357;border-radius:12px;padding:15px;margin-bottom:15px}label{display:inline-block;margin:7px 14px 7px 0}input,select,button{font:inherit}input[type=file]{max-width:100%;padding:8px;background:#111921;border-radius:7px}select,button{background:#33485c;color:#fff;border:1px solid #57718a;padding:9px 12px;border-radius:7px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.choice{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.choice label{margin:0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:780px){.viewer{grid-template-columns:1fr}}.previewBox{text-align:center;background:#10151c;border:1px solid #475366;border-radius:12px;padding:14px 10px}.previewBox h2{font-size:17px;margin:0 0 10px}.screenHost{position:relative;width:100%;aspect-ratio:160/144;background:#080b10;overflow:hidden;border:1px solid #4a5565;display:flex;align-items:center;justify-content:center}#screen{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;background:#080b10}#game{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;position:relative}#game canvas{max-width:100%}#status{margin-top:10px;color:#a9d9ff;min-height:1.5em}small{color:#b7c6d4}.notice{border-left:3px solid #ffd38c;padding:8px 12px;background:#302d25}details{margin-top:15px}
+:root{color-scheme:dark;font-family:system-ui,"Noto Sans JP",sans-serif}*{box-sizing:border-box}body{margin:0;background:#10151c;color:#f1f4f8}header{padding:18px max(16px,calc((100% - 1200px)/2));background:#202c38;border-bottom:1px solid #425067}h1{font-size:clamp(19px,4vw,27px);margin:0 0 5px}.muted{color:#afbfce;font-size:13px}main{max-width:1200px;margin:auto;padding:18px 14px 45px}.panel{background:#1b2430;border:1px solid #344357;border-radius:12px;padding:15px;margin-bottom:15px}label{display:inline-block;margin:7px 14px 7px 0}input,select,button{font:inherit}input[type=file]{max-width:100%;padding:8px;background:#111921;border-radius:7px}select,button{background:#33485c;color:#fff;border:1px solid #57718a;padding:9px 12px;border-radius:7px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.choice{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.choice label{margin:0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:780px){.viewer{grid-template-columns:1fr}}.previewBox{text-align:center;background:#10151c;border:1px solid #475366;border-radius:12px;padding:14px 10px}.previewBox h2{font-size:17px;margin:0 0 10px}.screenHost{position:relative;width:100%;aspect-ratio:160/144;background:#080b10;overflow:hidden;border:1px solid #4a5565;display:flex;align-items:center;justify-content:center}#screen{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;background:#080b10}#game{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;position:relative}#game canvas{max-width:100%}#status{margin-top:10px;color:#a9d9ff;min-height:1.5em}small{color:#b7c6d4}.nativePanel{text-align:center}.nativeScreen{width:128px;height:128px;margin:12px auto;border:0;display:block;image-rendering:pixelated;background:#080b10}.nativePanel p{margin:5px 0}.nativePanel .muted{line-height:1.6}.notice{border-left:3px solid #ffd38c;padding:8px 12px;background:#302d25}details{margin-top:15px}
 </style>
 </head><body>
-<header><h1>🥚 ふわぁ Paradise 画質テスト <span class="muted">Ver.0.08</span></h1><div class="muted">左：128×115／右：160×144。表示枠は同じ大きさで固定</div></header>
+<header><h1>🥚 ふわぁ Paradise 画質テスト <span class="muted">Ver.0.09</span></h1><div class="muted">左：128×115／右：160×144。表示枠は同じ大きさで固定</div></header>
 <main>
 <section class="panel"><div class="choice"><label>ROMファイル (.gb / .gbc) <input id="rom" type="file" accept=".gb,.gbc,application/octet-stream"></label><button id="start" disabled>ROMを起動する</button></div><p id="status" role="status">ROMを選択してください。ROMはこのページに同梱していません。</p></section>
 <div class="viewer">
 <section class="previewBox"><h2>左：128×115</h2><div class="screenHost"><canvas id="screen" width="128" height="115" aria-label="内部解像度を変えた比較画面"></canvas></div><p class="muted">ゲーム操作は右側のEmulatorJS画面／操作パネルを使用してください。</p></section>
 <section class="previewBox"><h2>右：160×144</h2><div class="screenHost"><div id="game"><p class="muted">ROMを読み込むとここにEmulatorJSが表示されます。</p></div></div></section>
 </div>
+<section class="panel nativePanel"><h2 style="font-size:17px;margin:0">たまごっち実寸表示テスト：128×128</h2><canvas id="nativeScreen" class="nativeScreen" width="128" height="128" aria-label="128×128液晶に128×115のゲーム映像を原寸表示"></canvas><p>ゲーム映像：128×115（原寸・1画素＝1CSS px）</p><p class="muted">上6px・下7pxの余白を付けた128×128液晶の想定表示です。<br>ブラウザのズームは100％にしてください。</p></section>
 <section class="panel"><strong>使い方</strong><p>ROMを選んで起動すると、左に128×115画素へ縮小した映像、右に元の160×144画素の映像が映ります。操作は右側のEmulatorJSで行います。</p><p class="muted">左右の表示領域の大きさは同じです。左の縮小は最近傍補間（ドット重視）。実機の縮小方式と完全に同じとは限りません。</p></section>
 </main>
 <script>
@@ -30,7 +31,8 @@ HTMLCanvasElement.prototype.getContext = function(type, options) {
 };
 const $=id=>document.getElementById(id);let romURL=null,started=false,lastSource=null;
 const out=$('screen'),ctx=out.getContext('2d',{alpha:false});
-function blank(){ctx.fillStyle='#080b10';ctx.fillRect(0,0,out.width,out.height)}blank();
+const native=$('nativeScreen'),nativeCtx=native.getContext('2d',{alpha:false});
+function blank(){ctx.fillStyle='#080b10';ctx.fillRect(0,0,out.width,out.height);nativeCtx.fillStyle='#080b10';nativeCtx.fillRect(0,0,128,128)}blank();
 $('rom').addEventListener('change',()=>{const f=$('rom').files[0];$('start').disabled=!f||started;$('status').textContent=f?`${f.name} (${(f.size/1024).toFixed(1)} KiB) を選択しました。`: 'ROMを選択してください。';});
 $('start').addEventListener('click',()=>{
 if(started||!$('rom').files[0])return;
@@ -54,6 +56,8 @@ function tick(){
  try{
   ctx.imageSmoothingEnabled=false;
   ctx.drawImage(src,0,0,src.width,src.height,0,0,128,115);
+  nativeCtx.imageSmoothingEnabled=false;
+  nativeCtx.drawImage(out,0,0,128,115,0,6,128,115);
   if(lastSource!==src){lastSource=src;$('status').textContent='比較表示中：左128×115／右160×144';}
  }catch(e){$('status').textContent='左画面の取得に失敗しました。右画面は利用できます。';}
 }tick();
